@@ -1,1018 +1,371 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="scroll-smooth">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmed Saied — AI Video Creator &amp; Video Editor Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --teal: #0f766e;
-      --border: #e2e8f0;
-    }
-    html[lang="en"] body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    html[lang="ar"] body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      overflow-x: hidden;
-    }
-    .carousel-track {
-      display: flex;
-      gap: 1.25rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding-bottom: 0.5rem;
-    }
-    .carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-    .carousel-card {
-      scroll-snap-align: start;
-      flex: 0 0 auto;
-    }
-    .timeline-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, opacity 0.3s ease, margin-top 0.3s ease;
-      opacity: 0;
-    }
-    .timeline-item.open .timeline-content {
-      max-height: 220px;
-      opacity: 1;
-      margin-top: 0.75rem;
-    }
-    .timeline-item.open .timeline-chevron {
-      transform: rotate(180deg);
-    }
-    .timeline-chevron {
-      transition: transform 0.25s ease;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Saied — AI Video Creator &amp; Video Editor Portfolio</title>
+<meta name="description" content="Ahmed Saied — AI Video Creator & Director, Video Editor, Voice Over. Cairo / Giza, Egypt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--lav:#ece7fb;--lav2:#e2d9f8;--ink:#241b3a;--muted:#6b6486;--violet:#7c3aed;--coral:#ff6b5e;--teal:#0d9488;--plum:#2b1638;--plum2:#3b1d4d;--card:#fff;--shadow:0 18px 45px rgba(76,45,140,.13);--r:28px}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:linear-gradient(160deg,var(--lav),#f4f0ff 55%,var(--lav2));color:var(--ink);overflow-x:hidden}
+html[lang="ar"] body{font-family:'Cairo',system-ui,sans-serif}
+h1,h2,h3,.sora{font-family:'Sora','Cairo',sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:'Cairo',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:14px;z-index:50}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:10px 14px 10px 20px;box-shadow:var(--shadow)}
+html[dir="rtl"] .nav-in{padding:10px 20px 10px 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand .as{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Sora';font-size:14px}
+.links{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--muted)}
+.links a:hover{color:var(--violet)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.pillbtn{border:1px solid #ddd3f5;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.cta{background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;border:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:13px;cursor:pointer;display:inline-block}
+@media(max-width:820px){.links{display:none}}
+section{padding:26px 0}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(24px,4vw,48px)}
+.dark{background:radial-gradient(600px 300px at 85% -10%,rgba(255,107,94,.35),transparent),radial-gradient(700px 340px at 5% 110%,rgba(124,58,237,.5),transparent),linear-gradient(150deg,var(--plum2),var(--plum));color:#f5efff}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.dark .eyebrow{color:#ffb3ab}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin:6px 0 8px}
+.sub{color:var(--muted);font-size:15px;max-width:640px;line-height:1.65}
+.dark .sub{color:#cfc2e8}
+.hero{display:grid;grid-template-columns:1.25fr .85fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#f1ebff;border:1px solid #ddd0fb;color:#5b21b6;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+h1{font-size:clamp(44px,7vw,76px);line-height:1.02;font-weight:800;margin:18px 0 10px;background:linear-gradient(92deg,var(--violet) 10%,#c026d3 48%,var(--coral) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(16px,2.2vw,20px);font-weight:700;color:#4c3a75}
+.bio{color:var(--muted);line-height:1.75;margin:14px 0 22px;max-width:600px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.ghost{border:2px solid #e3d9fa;background:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:14px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{background:#f7f3ff;border:1px solid #e9e0fb;border-radius:20px;padding:16px}
+.stat b{font-family:'Sora';font-size:22px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.photo-wrap{position:relative;justify-self:center;width:min(340px,88%)}
+.photo{transform:rotate(3deg);border-radius:30px;overflow:hidden;box-shadow:0 28px 60px rgba(76,45,140,.3);border:6px solid #fff;aspect-ratio:4/5;background:#ddd3f5}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.photo-cap{position:absolute;bottom:-16px;inset-inline:18px;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px}
+.photo-cap b{color:var(--violet);display:block}
+.photo-cap span{color:var(--muted)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.svc-grid{grid-template-columns:1fr}}
+.svc{border-radius:24px;padding:24px;color:#fff;min-height:190px;display:flex;flex-direction:column;gap:10px;transition:transform .25s}
+.svc:hover{transform:translateY(-5px)}
+.svc .ic{font-size:26px}
+.svc h3{font-size:19px}
+.svc p{font-size:13.5px;line-height:1.6;opacity:.92;flex:1}
+.svc a{font-weight:800;font-size:13px}
+.s1{background:linear-gradient(145deg,#7c3aed,#5b21b6)}.s2{background:linear-gradient(145deg,#0d9488,#115e59)}
+.s3{background:linear-gradient(145deg,#ff6b5e,#e11d48)}.s4{background:linear-gradient(145deg,#4a245e,#2b1638)}
+.grid{display:grid;gap:18px;margin-top:26px}
+.g-wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.g-reels{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.g-voice{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.vcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden}
+.panel:not(.dark) .vcard{background:#faf8ff;border-color:#e9e0fb}
+.vcard video{width:100%;display:block;background:#160a24;aspect-ratio:16/9;object-fit:cover}
+.vcard.vert video{aspect-ratio:9/16}
+.vcard .meta{padding:16px 18px 18px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,107,94,.18);color:#ffb3ab;margin-bottom:8px}
+.panel:not(.dark) .tag{background:#f1ebff;color:#5b21b6}
+.vcard h3{font-size:16.5px;line-height:1.4}
+.vcard p{font-size:13px;line-height:1.6;margin-top:6px;color:#cfc2e8}
+.panel:not(.dark) .vcard p{color:var(--muted)}
+.dur{float:inline-end;font-size:12px;font-weight:700;opacity:.75}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 20px}
+.fbtn{border:2px solid #e3d9fa;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--muted)}
+.fbtn.on{background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;border-color:transparent}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.tools{grid-template-columns:1fr}}
+.tool{display:flex;gap:14px;align-items:center;background:#faf8ff;border:1px solid #e9e0fb;border-radius:20px;padding:16px}
+.tool img{width:46px;height:46px;object-fit:contain;border-radius:12px;background:#fff;padding:5px;border:1px solid #eee6fd}
+.tool b{display:block;font-size:15px}
+.tool span{font-size:12.5px;color:var(--muted)}
+.tool .tb{margin-inline-start:auto;font-size:10.5px;font-weight:800;color:#5b21b6;background:#f1ebff;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.skills{margin-top:26px;background:#f7f3ff;border:1px solid #e9e0fb;border-radius:22px;padding:22px}
+.skills h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#fff;border:1px solid #e3d9fa;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600}
+.tl{position:relative;margin-top:30px;padding-inline-start:34px}
+.tl:before{content:"";position:absolute;inset-inline-start:11px;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(var(--violet),var(--coral),var(--teal))}
+.tl-item{position:relative;padding:14px 0 20px}
+.tl-item:before{content:"";position:absolute;inset-inline-start:-31px;top:20px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--violet)}
+.tl-item:nth-child(3n+2):before{border-color:var(--coral)}
+.tl-item:nth-child(3n):before{border-color:var(--teal)}
+.tl-item .per{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:.05em}
+.tl-item h3{font-size:18px;margin:3px 0 1px}
+.tl-item .org{font-weight:700;color:#4c3a75;font-size:14px}
+.tl-item p{color:var(--muted);font-size:14px;line-height:1.65;margin-top:5px;max-width:680px}
+.now{display:inline-block;background:#ccfbf1;color:#115e59;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:2px}
+.edu{margin-top:10px;background:linear-gradient(135deg,#f1ebff,#ffe9e6);border-radius:22px;padding:22px;display:flex;gap:16px;align-items:center}
+.edu .ic{font-size:30px}
+.edu small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);font-size:11px}
+.edu b{display:block;font-size:16px;margin-top:2px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
+.ccard{display:flex;align-items:center;gap:14px;background:#faf8ff;border:1px solid #e9e0fb;border-radius:20px;padding:16px;flex-wrap:wrap}
+.ccard .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;background:linear-gradient(135deg,var(--violet),#c026d3);flex-shrink:0}
+.ccard.wa .ic{background:linear-gradient(135deg,#22c55e,#15803d)}
+.ccard.li .ic{background:linear-gradient(135deg,#2563eb,#1e40af)}
+.ccard small{display:block;color:var(--muted);font-size:12px}
+.ccard b{font-size:14.5px;word-break:break-all}
+.copy{margin-inline-start:auto;border:1px solid #ddd3f5;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit}
+footer{padding:26px 0 90px;text-align:center;color:var(--muted);font-size:13px}
+.wa-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#25d366,#128c4a);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(18,140,74,.45)}
+.wa-float svg{width:29px;height:29px;fill:#fff}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:13px;font-weight:700;z-index:70;transition:transform .3s;opacity:0}
+.toast.show{transform:translateX(-50%);opacity:1}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
+<nav><div class="wrap"><div class="nav-in">
+<a class="brand" href="#top"><span class="as">AS</span><span data-i="navBrand">Ahmed Saied</span></a>
+<div class="links">
+<a href="#services" data-i="navServices">Services</a><a href="#ai-films" data-i="navWork">Works</a>
+<a href="#voice-over" data-i="navVoice">Voice Over</a><a href="#tools" data-i="navTools">Tools</a>
+<a href="#timeline" data-i="navTimeline">Experience</a><a href="#contact" data-i="navContact">Contact</a>
+</div>
+<div class="nav-actions">
+<button class="pillbtn" id="langBtn" type="button">عربي</button>
+<a class="cta" href="#contact" data-i="navCta">Get in Touch</a>
+</div>
+</div></div></nav>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">AS</span>
-        <span class="font-bold text-slate-900 tracking-tight hidden sm:inline" id="nav-brand">Ahmed Saied</span>
-      </a>
+<main class="wrap">
+<section id="top"><div class="panel hero reveal">
+<div>
+<span class="badge"><i></i><span data-i="heroBadge">CAIRO / GIZA, EGYPT · OPEN TO WORK</span></span>
+<h1 data-i="heroName">Ahmed Saied</h1>
+<p class="role" data-i="heroRole">AI Video Creator &amp; Director | Video Editor | Voice Over</p>
+<p class="bio" data-i="heroBio">Digital media and content professional with 10+ years of experience across journalism, video editing, broadcast media and social media publishing. Combines a strong newsroom background with AI-powered creative workflows.</p>
+<div class="btnrow">
+<a class="cta" href="#ai-films" style="padding:13px 26px;font-size:14px" data-i="heroBtnWork">See the Work</a>
+<a class="ghost" href="#contact" data-i="heroBtnContact">Get in Touch</a>
+</div>
+<div class="stats">
+<div class="stat"><b data-i="stat1Val">10+ yrs</b><span data-i="stat1Lbl">In digital media</span></div>
+<div class="stat"><b>2012</b><span data-i="stat2Lbl">First media role</span></div>
+<div class="stat"><b>AR · EN</b><span data-i="stat3Lbl">Bilingual creator</span></div>
+</div>
+</div>
+<div class="photo-wrap">
+<div class="photo"><img src="photo.webp" alt="Ahmed Saied"></div>
+<div class="photo-cap"><b data-i="photoTop">Storyteller &amp; Editor</b><span data-i="photoSub">Broadcast · Social · AI Video</span></div>
+</div>
+</div></section>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" id="desktop-nav">
-        <a href="#ai-films" class="hover:text-blue-600 transition-colors" data-i18n="navWork">Works</a>
-        <a href="#voice-over" class="hover:text-blue-600 transition-colors" data-i18n="navVoice">Voice Over</a>
-        <a href="#tools" class="hover:text-blue-600 transition-colors" data-i18n="navTools">Tools</a>
-        <a href="#timeline" class="hover:text-blue-600 transition-colors" data-i18n="navTimeline">Experience</a>
-        <a href="#contact" class="hover:text-blue-600 transition-colors" data-i18n="navContact">Contact</a>
-      </nav>
+<section id="services"><div class="panel reveal">
+<span class="eyebrow" data-i="svcEyebrow">What I Do</span>
+<h2 data-i="svcTitle">Services</h2>
+<p class="sub" data-i="svcDesc">From AI-directed films to broadcast cutdowns and fast vertical content — one workflow, end to end.</p>
+<div class="svc-grid" id="svcGrid"></div>
+</div></section>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button id="lang-toggle" type="button" class="px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors flex items-center gap-1.5">
-          <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-600"></i>
-          <span id="lang-label">عربي</span>
-        </button>
-        <a href="#contact" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm" data-i18n="navCta">Get in Touch</a>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
+<section id="ai-films"><div class="panel dark reveal">
+<span class="eyebrow" data-i="cat1Eyebrow">01 · Featured Production</span>
+<h2 data-i="cat1Title">AI Films &amp; Promo</h2>
+<p class="sub" data-i="cat1Desc">AI-directed cinematic promo films crafted for broadcast and digital campaigns.</p>
+<div class="grid g-wide" id="gridFilms"></div>
+</div></section>
 
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
-      <a href="#ai-films" class="block py-1.5 hover:text-blue-600" data-i18n="navWork">Works</a>
-      <a href="#voice-over" class="block py-1.5 hover:text-blue-600" data-i18n="navVoice">Voice Over</a>
-      <a href="#tools" class="block py-1.5 hover:text-blue-600" data-i18n="navTools">Tools</a>
-      <a href="#timeline" class="block py-1.5 hover:text-blue-600" data-i18n="navTimeline">Experience</a>
-      <a href="#contact" class="block py-1.5 hover:text-blue-600" data-i18n="navContact">Contact</a>
-    </div>
-  </header>
+<section id="tv-ads"><div class="panel reveal">
+<span class="eyebrow" data-i="cat2Eyebrow">02 · Broadcast Commercials</span>
+<h2 data-i="cat2Title">TV Ads</h2>
+<p class="sub" data-i="cat2Desc">Commercial campaign edits and multiple broadcast cutdowns for Air Cairo.</p>
+<div class="grid g-wide" id="gridTv"></div>
+</div></section>
 
-  <main>
-    <!-- Hero Section -->
-    <section id="top" class="bg-white border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold tracking-wide">
-              <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-              <span data-i18n="heroBadge">CAIRO / GIZA, EGYPT · OPEN TO WORK</span>
-            </div>
+<section id="reels"><div class="panel reveal">
+<span class="eyebrow" data-i="cat3Eyebrow">03 · Social Vertical 9:16</span>
+<h2 data-i="cat3Title">Reels &amp; Videograph</h2>
+<p class="sub" data-i="cat3Desc">Fast-paced vertical newsroom motion graphics tailored for Reels and TikTok.</p>
+<div class="grid g-reels" id="gridReels"></div>
+</div></section>
 
-            <div class="space-y-3">
-              <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight" data-i18n="heroName">Ahmed Saied</h1>
-              <p class="text-lg sm:text-xl font-semibold text-blue-600" data-i18n="heroRole">AI Video Creator &amp; Director | Video Editor | Voice Over</p>
-              <p class="text-base text-slate-600 leading-relaxed max-w-2xl" data-i18n="heroBio">
-                Digital media and content professional with 10+ years of experience across journalism, video editing, broadcast media and social media publishing. Combines a strong newsroom background with AI-powered creative workflows.
-              </p>
-            </div>
+<section id="voice-over"><div class="panel dark reveal">
+<span class="eyebrow" data-i="cat4Eyebrow">04 · Audio &amp; Narration</span>
+<h2 data-i="cat4Title">Voice Over</h2>
+<p class="sub" data-i="cat4Desc">Egyptian-Arabic voice-over samples for commercial, promo and narration work.</p>
+<div class="grid g-voice" id="gridVoice"></div>
+</div></section>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#ai-films" class="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-sm inline-flex items-center gap-2">
-                <i data-lucide="play-circle" class="w-4 h-4"></i>
-                <span data-i18n="heroBtnWork">See the Work</span>
-              </a>
-              <a href="#contact" class="px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition-all inline-flex items-center gap-2">
-                <i data-lucide="mail" class="w-4 h-4 text-slate-500"></i>
-                <span data-i18n="heroBtnContact">Get in Touch</span>
-              </a>
-            </div>
+<section id="tools"><div class="panel reveal">
+<span class="eyebrow" data-i="toolsEyebrow">Workflow Stack</span>
+<h2 data-i="toolsTitle">Software &amp; Toolkit</h2>
+<p class="sub" data-i="toolsDesc">Organized by production stage—filter to explore my editing, design, and AI tools.</p>
+<div class="filters" id="toolFilters"></div>
+<div class="tools" id="toolGrid"></div>
+<div class="skills"><h3 data-i="skillsHeading">Core Production Skills</h3><div class="chips" id="skillChips"></div></div>
+</div></section>
 
-            <!-- Quick Stats -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4">
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="stat1Val">10+ yrs</div>
-                <div class="text-xs text-slate-500 mt-0.5" data-i18n="stat1Lbl">In digital media</div>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="stat2Val">2012</div>
-                <div class="text-xs text-slate-500 mt-0.5" data-i18n="stat2Lbl">First media role</div>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <div class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="stat3Val">AR · EN</div>
-                <div class="text-xs text-slate-500 mt-0.5" data-i18n="stat3Lbl">Bilingual creator</div>
-              </div>
-            </div>
-          </div>
+<section id="timeline"><div class="panel reveal">
+<span class="eyebrow" data-i="expEyebrow">Career Journey</span>
+<h2 data-i="expTitle">Experience Timeline</h2>
+<p class="sub" data-i="expDesc">From newsroom journalism in 2012 to AI &amp; broadcast media today.</p>
+<div class="tl" id="tlList"></div>
+<div class="edu"><span class="ic">🎓</span><div>
+<small data-i="eduLabel">Education</small>
+<b data-i="eduDegree">Bachelor’s Degree — Higher Institute of Media and Communication Arts · 2012</b>
+</div></div>
+</div></section>
 
-          <!-- Portrait Photo Card -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-72 sm:w-80 lg:w-full max-w-sm">
-              <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-lg">
-                <img
-                  id="hero-photo"
-                  src="photo.webp"
-                  alt="Ahmed Saied"
-                  class="w-full h-full object-cover object-top"
-                  onerror="this.style.display='none'; document.getElementById('hero-photo-fallback').classList.remove('hidden');"
-                />
-                <div id="hero-photo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-6 text-center">
-                  <i data-lucide="user" class="w-16 h-16 mb-2"></i>
-                  <span class="text-sm font-medium text-slate-600">Ahmed Saied</span>
-                </div>
-              </div>
-              <div class="absolute -bottom-4 inset-x-4 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl p-3.5 shadow-md flex items-center justify-between">
-                <div>
-                  <div class="text-xs font-semibold text-blue-600" data-i18n="photoBadgeTop">Storyteller &amp; Editor</div>
-                  <div class="text-xs text-slate-500" data-i18n="photoBadgeSub">Broadcast · Social · AI Video</div>
-                </div>
-                <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                  <i data-lucide="film" class="w-4 h-4"></i>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="contact"><div class="panel reveal">
+<span class="eyebrow" data-i="contactEyebrow">Let's Work Together</span>
+<h2 data-i="contactTitle">Ready for Your Next Project</h2>
+<p class="sub" data-i="contactDesc">Available for social media, video editing and AI video production work. Open to full-time, freelance and remote roles.</p>
+<div class="contact-grid">
+<div class="ccard"><span class="ic">✉</span><div><small data-i="emailPrimary">Primary Email</small>
+<a href="mailto:ahmedsaied_489@yahoo.com"><b>ahmedsaied_489@yahoo.com</b></a></div>
+<button class="copy" type="button" data-copy="ahmedsaied_489@yahoo.com" data-i="copyBtn">Copy</button></div>
+<div class="ccard"><span class="ic">✉</span><div><small>Gmail</small>
+<a href="mailto:ahmedsaiedtentv@gmail.com"><b>ahmedsaiedtentv@gmail.com</b></a></div>
+<button class="copy" type="button" data-copy="ahmedsaiedtentv@gmail.com" data-i="copyBtn">Copy</button></div>
+<a class="ccard wa" href="https://wa.me/201005225631" target="_blank" rel="noopener noreferrer"><span class="ic">☎</span><div>
+<small>WhatsApp</small><b dir="ltr">+20 100 522 5631</b></div></a>
+<a class="ccard li" href="https://www.linkedin.com/in/ahmed-saied-1b8587169/" target="_blank" rel="noopener noreferrer"><span class="ic">in</span><div>
+<small>LinkedIn</small><b>ahmed-saied-1b8587169</b></div></a>
+</div>
+</div></section>
+</main>
 
-    <!-- Carousel 1: AI Films -->
-    <section id="ai-films" class="py-14 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="cat1Eyebrow">01 · Featured Production</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="cat1Title">AI Films &amp; Promo</h2>
-            <p class="text-sm text-slate-600 mt-1" data-i18n="cat1Desc">AI-directed cinematic promo films crafted for broadcast and digital campaigns.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-carousel-prev="track-ai" aria-label="Previous" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-            <button type="button" data-carousel-next="track-ai" aria-label="Next" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-        <div id="track-ai" class="carousel-track"></div>
-      </div>
-    </section>
+<footer>
+<div data-i="footerCopy">© 2026 Ahmed Saied — Cairo / Giza, Egypt</div>
+<div data-i="footerSub">Video Editor · AI Video Creator · Voice Over</div>
+</footer>
 
-    <!-- Carousel 2: TV Ads -->
-    <section id="tv-ads" class="py-14 sm:py-16 bg-white border-y border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="cat2Eyebrow">02 · Broadcast Commercials</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="cat2Title">TV Ads</h2>
-            <p class="text-sm text-slate-600 mt-1" data-i18n="cat2Desc">Commercial campaign edits and multiple broadcast cutdowns for Air Cairo.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-carousel-prev="track-tv" aria-label="Previous" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-            <button type="button" data-carousel-next="track-tv" aria-label="Next" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-        <div id="track-tv" class="carousel-track"></div>
-      </div>
-    </section>
+<a class="wa-float" href="https://wa.me/201005225631" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63zm0-21.6A11.8 11.8 0 0 0 1.9 17.9L.5 23.1l5.35-1.4A11.8 11.8 0 1 0 12.05.2z"/></svg>
+</a>
+<div class="toast" id="toast"></div>
 
-    <!-- Carousel 3: Reels & Videograph (9:16) -->
-    <section id="reels" class="py-14 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="cat3Eyebrow">03 · Social Vertical 9:16</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="cat3Title">Reels &amp; Videograph</h2>
-            <p class="text-sm text-slate-600 mt-1" data-i18n="cat3Desc">Fast-paced vertical newsroom motion graphics tailored for Reels and TikTok.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-carousel-prev="track-reels" aria-label="Previous" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-            <button type="button" data-carousel-next="track-reels" aria-label="Next" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-        <div id="track-reels" class="carousel-track"></div>
-      </div>
-    </section>
+<script>
+const T={
+en:{navBrand:"Ahmed Saied",navServices:"Services",navWork:"Works",navVoice:"Voice Over",navTools:"Tools",navTimeline:"Experience",navContact:"Contact",navCta:"Get in Touch",heroBadge:"CAIRO / GIZA, EGYPT · OPEN TO WORK",heroName:"Ahmed Saied",heroRole:"AI Video Creator & Director | Video Editor | Voice Over",heroBio:"Digital media and content professional with 10+ years of experience across journalism, video editing, broadcast media and social media publishing. Combines a strong newsroom background with AI-powered creative workflows.",heroBtnWork:"See the Work",heroBtnContact:"Get in Touch",stat1Val:"10+ yrs",stat1Lbl:"In digital media",stat2Lbl:"First media role",stat3Lbl:"Bilingual creator",photoTop:"Storyteller & Editor",photoSub:"Broadcast · Social · AI Video",svcEyebrow:"What I Do",svcTitle:"Services",svcDesc:"From AI-directed films to broadcast cutdowns and fast vertical content — one workflow, end to end.",svcLink:"See examples ↓",cat1Eyebrow:"01 · Featured Production",cat1Title:"AI Films & Promo",cat1Desc:"AI-directed cinematic promo films crafted for broadcast and digital campaigns.",cat2Eyebrow:"02 · Broadcast Commercials",cat2Title:"TV Ads",cat2Desc:"Commercial campaign edits and multiple broadcast cutdowns for Air Cairo.",cat3Eyebrow:"03 · Social Vertical 9:16",cat3Title:"Reels & Videograph",cat3Desc:"Fast-paced vertical newsroom motion graphics tailored for Reels and TikTok.",cat4Eyebrow:"04 · Audio & Narration",cat4Title:"Voice Over",cat4Desc:"Egyptian-Arabic voice-over samples for commercial, promo and narration work.",toolsEyebrow:"Workflow Stack",toolsTitle:"Software & Toolkit",toolsDesc:"Organized by production stage—filter to explore my editing, design, and AI tools.",skillsHeading:"Core Production Skills",expEyebrow:"Career Journey",expTitle:"Experience Timeline",expDesc:"From newsroom journalism in 2012 to AI & broadcast media today.",now:"Current",eduLabel:"Education",eduDegree:"Bachelor’s Degree — Higher Institute of Media and Communication Arts · 2012",contactEyebrow:"Let's Work Together",contactTitle:"Ready for Your Next Project",contactDesc:"Available for social media, video editing and AI video production work. Open to full-time, freelance and remote roles.",emailPrimary:"Primary Email",copyBtn:"Copy",copied:"Copied to clipboard!",footerCopy:"© 2026 Ahmed Saied — Cairo / Giza, Egypt",footerSub:"Video Editor · AI Video Creator · Voice Over"},
+ar:{navBrand:"أحمد سعيد",navServices:"الخدمات",navWork:"الأعمال",navVoice:"التعليق الصوتي",navTools:"البرامج",navTimeline:"الخبرات",navContact:"تواصل",navCta:"تواصل معي",heroBadge:"القاهرة / الجيزة، مصر · متاح للعمل",heroName:"أحمد سعيد",heroRole:"مخرج ومنتج فيديو بالذكاء الاصطناعي | مونتير | معلق صوتي",heroBio:"محترف في الإعلام الرقمي وصناعة المحتوى بخبرة تتجاوز 10 سنوات في الصحافة، المونتاج، البث التلفزيوني، والنشر على منصات التواصل الاجتماعي، مع دمج خبرة غرف الأخبار بأدوات الذكاء الاصطناعي الحديثة.",heroBtnWork:"تصفح الأعمال",heroBtnContact:"تواصل معي",stat1Val:"+10 سنوات",stat1Lbl:"خبرة في الإعلام الرقمي",stat2Lbl:"بداية المسيرة الإعلامية",stat3Lbl:"إنتاج ثنائي اللغة",photoTop:"مونتير وصانع محتوى",photoSub:"تلفزيون · سوشيال · فيديو AI",svcEyebrow:"خدماتي",svcTitle:"الخدمات",svcDesc:"من أفلام الذكاء الاصطناعي إلى إعلانات التلفزيون والمحتوى الطولي السريع — منظومة عمل واحدة من الفكرة للنشر.",svcLink:"شوف أمثلة ↓",cat1Eyebrow:"01 · إنتاج مميز",cat1Title:"أفلام الذكاء الاصطناعي",cat1Desc:"أفلام ترويجية وسينمائية منفذة بتقنيات الذكاء الاصطناعي للحملات الرقمية والتلفزيونية.",cat2Eyebrow:"02 · إعلانات تجارية",cat2Title:"إعلانات التلفزيون (TV Ads)",cat2Desc:"نسخ مونتاج متعددة لإعلانات Air Cairo التلفزيونية بإيقاع سينمائي وتجاري.",cat3Eyebrow:"03 · محتوى طولي 9:16",cat3Title:"الريلز والفيديوجراف",cat3Desc:"فيديوهات فيديوجراف وموشن سريعة مخصصة لمنصات Reels وTikTok.",cat4Eyebrow:"04 · التعليق الصوتي",cat4Title:"عينات التعليق الصوتي (Voice Over)",cat4Desc:"نماذج تعليق صوتي باللهجة المصرية للأعمال الإعلانية والوثائقية والترفيهية.",toolsEyebrow:"منظومة العمل",toolsTitle:"البرامج والأدوات",toolsDesc:"مقسمة حسب مراحل الإنتاج — اختر التصنيف لعرض البرامج والأدوات المستخدمة.",skillsHeading:"المهارات الأساسية",expEyebrow:"المسيرة المهنية",expTitle:"الخط الزمني للخبرات",expDesc:"من الصحافة في 2012 حتى القنوات الإخبارية والذكاء الاصطناعي اليوم.",now:"حاليًا",eduLabel:"التعليم",eduDegree:"بكالوريوس الإعلام — المعهد العالي للإعلام وفنون الاتصال · 2012",contactEyebrow:"لنعمل معاً",contactTitle:"جاهز لمشروعك القادم",contactDesc:"متاح لأعمال المونتاج، إدارة السوشيال ميديا، وإنتاج فيديوهات الذكاء الاصطناعي (دوام كامل، فريلانس، أو عن بُعد).",emailPrimary:"البريد الرئيسي",copyBtn:"نسخ",copied:"تم النسخ بنجاح!",footerCopy:"© 2026 أحمد سعيد — القاهرة / الجيزة، مصر",footerSub:"مونتير · صانع فيديو AI · تعليق صوتي"}};
 
-    <!-- Carousel 4: Voice Over -->
-    <section id="voice-over" class="py-14 sm:py-16 bg-white border-y border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="cat4Eyebrow">04 · Audio &amp; Narration</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="cat4Title">Voice Over</h2>
-            <p class="text-sm text-slate-600 mt-1" data-i18n="cat4Desc">Egyptian-Arabic voice-over samples for commercial, promo and narration work.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-carousel-prev="track-voice" aria-label="Previous" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-teal-400 hover:text-teal-700 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-            <button type="button" data-carousel-next="track-voice" aria-label="Next" class="carousel-btn w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-teal-400 hover:text-teal-700 flex items-center justify-center shadow-sm transition-colors">
-              <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
-          </div>
-        </div>
-        <div id="track-voice" class="carousel-track"></div>
-      </div>
-    </section>
+const services=[
+{cls:"s1",ic:"🎬",href:"#ai-films",t:{en:"AI Films & Promo",ar:"أفلام وبرومو AI"},d:{en:"AI-directed cinematic promo films crafted for broadcast and digital campaigns.",ar:"أفلام ترويجية وسينمائية بتقنيات الذكاء الاصطناعي للحملات الرقمية والتلفزيونية."}},
+{cls:"s2",ic:"📺",href:"#tv-ads",t:{en:"TV Ads & Cutdowns",ar:"إعلانات تلفزيون"},d:{en:"Commercial campaign edits and multiple broadcast cutdowns, like the Air Cairo spots.",ar:"مونتاج إعلانات تجارية ونسخ متعددة للبث، زي إعلانات Air Cairo."}},
+{cls:"s3",ic:"📱",href:"#reels",t:{en:"Reels & Videograph",ar:"ريلز وفيديوجراف"},d:{en:"Fast-paced vertical 9:16 newsroom motion graphics for Reels and TikTok.",ar:"فيديوجراف وموشن طولي 9:16 سريع الإيقاع لـ Reels وTikTok."}},
+{cls:"s4",ic:"🎙️",href:"#voice-over",t:{en:"Voice Over",ar:"تعليق صوتي"},d:{en:"Egyptian-Arabic voice-over for commercial, promo and narration work.",ar:"تعليق صوتي باللهجة المصرية للإعلانات والبرومو والسرد."}}];
 
-    <!-- Tools & Software (Categorized) -->
-    <section id="tools" class="py-14 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-8">
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="toolsEyebrow">Workflow Stack</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="toolsTitle">Software &amp; Toolkit</h2>
-          <p class="text-sm text-slate-600 mt-1" data-i18n="toolsDesc">Organized by production stage—filter to explore my editing, design, and AI tools.</p>
-        </div>
+const films=[{url:"https://ahmed-saied.pages.dev/videos/new-capital.mp4",dur:"0:59",tag:{en:"AI Film · 16:9",ar:"فيلم AI · 16:9"},t:{en:"The New Capital — promo film",ar:"العاصمة الإدارية الجديدة — فيلم ترويجي"},d:{en:"Promo film for Egypt’s New Administrative Capital: sunrise skyline, the government district, the monorail, the mosque and the cathedral.",ar:"فيلم ترويجي للعاصمة الإدارية الجديدة: مشهد الشروق، الحي الحكومي، المونوريل، المسجد والكاتدرائية."}}];
 
-        <!-- Category Tabs -->
-        <div id="tools-tabs" class="flex flex-wrap gap-2 mb-7"></div>
+const tvAds=[
+{url:"https://ahmed-saied.pages.dev/videos/aircairo-arrivals.mp4",dur:"0:33",tag:{en:"Arrivals Cut · 16:9",ar:"نسخة الوصول · 16:9"},t:{en:"Air Cairo — TV ad (Arrivals cut)",ar:"إعلان Air Cairo — نسخة صالة الوصول"},d:{en:"Packing, the terminal, take-off, and a reunion at arrivals.",ar:"تحضير الحقائب، المطار، الإقلاع، ولحظة اللقاء في صالة الوصول."}},
+{url:"https://ahmed-saied.pages.dev/videos/aircairo-map.mp4",dur:"0:30",tag:{en:"Map Cut · 16:9",ar:"نسخة الخريطة · 16:9"},t:{en:"Air Cairo — TV ad (Map cut)",ar:"إعلان Air Cairo — نسخة الخريطة"},d:{en:"A child’s hand-drawn map of the world, then the family together in Cairo and on board.",ar:"خريطة عالم مرسومة بيد طفل، ثم اجتماع العائلة في القاهرة وعلى متن الطائرة."}},
+{url:"https://ahmed-saied.pages.dev/videos/aircairo-short.mp4",dur:"0:28",tag:{en:"Short Cut · 16:9",ar:"نسخة قصيرة · 16:9"},t:{en:"Air Cairo — TV ad (Short cut)",ar:"إعلان Air Cairo — النسخة القصيرة"},d:{en:"A shorter cut: packing, the gate, and the hug at arrivals.",ar:"مونتاج مكثف وسريع: التحضير، البوابة، وعناق الوصول."}}];
 
-        <!-- Tools Grid -->
-        <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10"></div>
+const reels=[
+{url:"https://ahmed-saied.pages.dev/videos/media-plus-fuel.mp4",dur:"1:23",tag:{en:"Videograph · 9:16",ar:"فيديوجراف · 9:16"},t:{en:"Fuel prices — Media Plus",ar:"أسعار الوقود — ميديا بلس"},d:{en:"March 2026 fuel-price change: petrol, diesel and gas cylinder prices, animated for social.",ar:"تحليل بصري لتغيير أسعار الوقود والبنزين والسولار بتصميم موشن للسوشيال ميديا."}},
+{url:"https://ahmed-saied.pages.dev/videos/hashtag-masr-fuel.mp4",dur:"1:07",tag:{en:"Videograph · 9:16",ar:"فيديوجراف · 9:16"},t:{en:"Fuel prices — Hashtag Masr",ar:"أسعار الوقود — هاشتاج مصر"},d:{en:"The same story in Hashtag Masr’s own look, built for Reels and TikTok.",ar:"نفس القصة بالهوية البصرية الخاصة بهاشتاج مصر لـ Reels وTikTok."}},
+{url:"https://ahmed-saied.pages.dev/videos/media-masr-fuel.mp4",dur:"1:06",tag:{en:"Videograph · 9:16",ar:"فيديوجراف · 9:16"},t:{en:"Fuel prices — Media Masr",ar:"أسعار الوقود — ميديا مصر"},d:{en:"Media Masr’s cut of the fuel-price videograph, in its own gold branding.",ar:"نسخة ميديا مصر من الفيديوجراف بالهوية الذهبية الخاصة بالمنصة."}}];
 
-        <!-- Core Skills Pills -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6">
-          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4" data-i18n="skillsHeading">Core Production Skills</h3>
-          <div id="skills-list" class="flex flex-wrap gap-2.5"></div>
-        </div>
-      </div>
-    </section>
+const voice=[
+{url:"https://ahmed-saied.pages.dev/voice/vo-1.mp4",dur:"3:00",t:{en:"Narmeen and Ahmed Bedir: the lawsuit",ar:"نرمين وأحمد بدير: تفاصيل القضية"},d:{en:"Narrative Egyptian-Arabic voice-over sample.",ar:"عينة تعليق صوتي سردي باللهجة المصرية."}},
+{url:"https://ahmed-saied.pages.dev/voice/vo-2.mp4",dur:"3:00",t:{en:"Ramadan drama season: who topped the ratings",ar:"موسم دراما رمضان: من تصدر المشاهدات؟"},d:{en:"Engaging entertainment commentary & pacing.",ar:"أداء صوتي ترفيهي بإيقاع حيوي."}},
+{url:"https://ahmed-saied.pages.dev/voice/vo-3.mp4",dur:"3:08",t:{en:"The fortunes of Egypt’s biggest stars",ar:"ثروات أبرز نجوم الفن في مصر"},d:{en:"Feature-story narration sample.",ar:"عينة تعليق صوتي لتقرير فني."}},
+{url:"https://ahmed-saied.pages.dev/voice/vo-4.mp4",dur:"3:07",t:{en:"Adel Emam on set: the bloopers story",ar:"عادل إمام في الكواليس: حكاية المواقف الطريفة"},d:{en:"Warm storytelling voice delivery.",ar:"أداء صوتي قصصي دافئ."}},
+{url:"https://ahmed-saied.pages.dev/voice/vo-5.mp4",dur:"2:12",t:{en:"The Umm Khaled separation story",ar:"قصة انفصال أم خالد"},d:{en:"Social-news commentary sample.",ar:"عينة تعليق صوتي لأخبار السوشيال ميديا."}}];
+voice.forEach(v=>v.tag={en:"Arabic Voice-Over",ar:"تعليق صوتي مصري"});
 
-    <!-- Interactive Experience Timeline -->
-    <section id="timeline" class="py-14 sm:py-16 bg-white border-y border-slate-200">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="expEyebrow">Career Journey</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="expTitle">Experience Timeline</h2>
-          <p class="text-sm text-slate-600 mt-1" data-i18n="expDesc">Click any milestone below to expand details—from newsroom journalism in 2012 to AI &amp; broadcast media today.</p>
-        </div>
+const toolCats=[
+{id:"all",label:{en:"All Tools",ar:"كل البرامج"}},
+{id:"editing",label:{en:"Editing & Motion",ar:"مونتاج وموشن"}},
+{id:"design",label:{en:"Design & Visuals",ar:"تصميم وجرافيك"}},
+{id:"ai-video",label:{en:"AI Video & Image",ar:"فيديو وصور AI"}},
+{id:"ai-voice",label:{en:"AI Writing & Voice",ar:"كتابة وصوت AI"}}];
 
-        <div id="timeline-container" class="relative space-y-4"></div>
+const tools=[
+{name:"Adobe Premiere Pro",cat:"editing",icon:"img/premiere.svg",role:{en:"Primary Video Editing",ar:"المونتاج الرئيسي"}},
+{name:"Adobe After Effects",cat:"editing",icon:"img/aftereffects.svg",role:{en:"Motion Graphics & Videograph",ar:"موشن جرافيك وفيديوجراف"}},
+{name:"CapCut",cat:"editing",icon:"img/capcut.svg",role:{en:"Fast Social & Reels Cuts",ar:"مونتاج سريع للريلز والسوشيال"}},
+{name:"Adobe Photoshop",cat:"design",icon:"img/photoshop.svg",role:{en:"Thumbnails, Graphics & Assets",ar:"تصميم الصور المصغرة والجرافيك"}},
+{name:"Flow",cat:"ai-video",icon:"img/flow.png",role:{en:"AI Video Generation & Direction",ar:"توليد وإخراج مشاهد الفيديو بالـ AI"}},
+{name:"Higgsfield",cat:"ai-video",icon:"img/higgsfield.png",role:{en:"AI Cinematic Motion & Shots",ar:"لقطات سينمائية بالذكاء الاصطناعي"}},
+{name:"ElevenLabs",cat:"ai-voice",icon:"img/elevenlabs.svg",role:{en:"AI Voice Synthesis & Dubbing",ar:"توليد ودبلجة الأصوات بالـ AI"}},
+{name:"ChatGPT",cat:"ai-voice",icon:"img/chatgpt.svg",role:{en:"Scriptwriting & Prompting",ar:"كتابة السكربتات والأفكار"}},
+{name:"Google Gemini",cat:"ai-voice",icon:"img/gemini.png",role:{en:"Research, Packaging & Workflow",ar:"البحث وتطوير المحتوى"}},
+{name:"Claude",cat:"ai-voice",icon:"img/claude.svg",role:{en:"Long-Form Writing & Analysis",ar:"الكتابة الطويلة وتحليل المحتوى"}},
+{name:"Instinct",cat:"ai-voice",icon:"img/instinct.png",role:{en:"Errands, Bookings & Follow-Ups",ar:"المهام والحجوزات والمتابعة"}},
+{name:"Muse",cat:"ai-voice",icon:"img/muse.svg",role:{en:"Personal Agent for Daily Life",ar:"مساعد شخصي لتنظيم يومك"}}];
 
-        <!-- Education Card -->
-        <div class="mt-8 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="text-xs font-bold text-blue-600 uppercase tracking-wider" data-i18n="eduLabel">Education</div>
-            <div class="text-base font-bold text-slate-900 mt-0.5" data-i18n="eduDegree">Bachelor’s Degree — Higher Institute of Media and Communication Arts · 2012</div>
-          </div>
-        </div>
-      </div>
-    </section>
+const skills=[
+{en:"AI-assisted video creation & production",ar:"إنتاج وصناعة الفيديو بالذكاء الاصطناعي"},
+{en:"Video editing & post-production",ar:"المونتاج وما بعد الإنتاج"},
+{en:"YouTube packaging, titles & publishing",ar:"تجهيز ونشر محتوى يوتيوب"},
+{en:"Social media content planning",ar:"تخطيط ونشر محتوى السوشيال ميديا"},
+{en:"Caption writing & editorial copy",ar:"كتابة الكابشن والمحتوى التحريري"},
+{en:"Short-form Reels & TikTok content",ar:"فيديوهات الريلز والمحتوى القصير"},
+{en:"Narration & voice over",ar:"السرد والتعليق الصوتي"}];
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-14 sm:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
-          <div class="max-w-2xl mb-8">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="contactEyebrow">Let's Work Together</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="contactTitle">Ready for Your Next Project</h2>
-            <p class="text-sm text-slate-600 mt-2" data-i18n="contactDesc">Available for social media, video editing and AI video production work. Open to full-time, freelance and remote roles.</p>
-          </div>
+const experience=[
+{per:{en:"Dec 2023 – Present",ar:"ديسمبر 2023 – حتى الآن"},role:{en:"Social Media Specialist",ar:"أخصائي سوشيال ميديا (Social Media Specialist)"},org:{en:"Al Qahera News Channel",ar:"قناة القاهرة الإخبارية"},d:{en:"Managing digital newsroom video packaging, platform-ready titles, captions, and breaking social publishing.",ar:"إدارة نشر وتجهيز الفيديوهات الإخبارية لمنصات التواصل الاجتماعي، وكتابة العناوين والكابشن المناسب لكل منصة."},now:true},
+{per:{en:"Dec 2018 – May 2025",ar:"ديسمبر 2018 – مايو 2025"},role:{en:"Social Media Specialist",ar:"أخصائي سوشيال ميديا (Social Media Specialist)"},org:{en:"TeN Channel",ar:"قناة TeN الفضائية"},d:{en:"Produced and published broadcast segments for YouTube and social channels, optimizing watch time and audience reach.",ar:"إنتاج ونشر مقاطع البرامج التلفزيونية ليوتيوب ومنصات التواصل، مع تحسين العناوين والوصول الجماهيري."}},
+{per:{en:"Dec 2017 – Mar 2022",ar:"ديسمبر 2017 – مارس 2022"},role:{en:"Video Editor",ar:"مونتير فيديو (Video Editor)"},org:{en:"Dar Al-Hilal Website",ar:"موقع دار الهلال"},d:{en:"Edited editorial video features, interviews, and digital reports for the news portal.",ar:"مونتاج التقارير المصورة والحوارات والمحتوى الرقمي لبوابة دار الهلال."}},
+{per:{en:"Sep 2014 – Apr 2018",ar:"سبتمبر 2014 – أبريل 2018"},role:{en:"Video Editor",ar:"مونتير فيديو (Video Editor)"},org:{en:"Al-Nabaa Al-Watany Newspaper Website",ar:"موقع جريدة النبأ الوطني"},d:{en:"Handled daily newsroom video editing, field report cuts, and social clips.",ar:"تنفيذ المونتاج اليومي لتقارير غرفة الأخبار والمقاطع الميدانية."}},
+{per:{en:"Apr 2013 – Dec 2013",ar:"أبريل 2013 – ديسمبر 2013"},role:{en:"Video Editor",ar:"مونتير فيديو (Video Editor)"},org:{en:"Honest Channel",ar:"قناة أونست"},d:{en:"Edited TV segments and broadcast promos.",ar:"مونتاج الفقرات التلفزيونية والبروموهات."}},
+{per:{en:"May 2012 – Apr 2013",ar:"مايو 2012 – أبريل 2013"},role:{en:"Journalist / Editor",ar:"صحفي ومحرر"},org:{en:"Mobtada News Website",ar:"موقع مبتدأ الإخباري"},d:{en:"Digital news writing, editing, and visual story selection.",ar:"كتابة وتحرير الأخبار الرقمية وإعداد القصص الصحفية."}},
+{per:{en:"Mar 2012 – Jun 2012",ar:"مارس 2012 – يونيو 2012"},role:{en:"Journalist / Editor",ar:"صحفي ومحرر"},org:{en:"Al-Masryoon Newspaper",ar:"جريدة المصريون"},d:{en:"First media role covering news reporting and editorial writing.",ar:"أول محطة إعلامية في التحرير الصحفي والتغطية الإخبارية."}}];
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Email 1 -->
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="mail" class="w-5 h-5"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-xs text-slate-500 font-medium" data-i18n="emailPrimary">Primary Email</div>
-                  <a href="mailto:ahmedsaied_489@yahoo.com" class="text-sm font-semibold text-slate-900 hover:text-blue-600 truncate block">ahmedsaied_489@yahoo.com</a>
-                </div>
-              </div>
-              <button type="button" class="copy-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 shrink-0" data-copy="ahmedsaied_489@yahoo.com" data-i18n="copyBtn">Copy</button>
-            </div>
+let lang="en",activeCat="all";
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
-            <!-- Email 2 -->
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="mail" class="w-5 h-5"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-xs text-slate-500 font-medium" data-i18n="emailSecondary">Gmail</div>
-                  <a href="mailto:ahmedsaiedtentv@gmail.com" class="text-sm font-semibold text-slate-900 hover:text-blue-600 truncate block">ahmedsaiedtentv@gmail.com</a>
-                </div>
-              </div>
-              <button type="button" class="copy-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 shrink-0" data-copy="ahmedsaiedtentv@gmail.com" data-i18n="copyBtn">Copy</button>
-            </div>
+function vcard(v,vert){
+return `<article class="vcard${vert?" vert":""}">
+<video controls preload="metadata" playsinline src="${v.url}#t=1"></video>
+<div class="meta"><span class="dur">${v.dur}</span><span class="tag">${esc(v.tag[lang])}</span>
+<h3>${esc(v.t[lang])}</h3><p>${esc(v.d[lang])}</p></div></article>`;}
 
-            <!-- WhatsApp -->
-            <a href="https://wa.me/201005225631" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                  <i data-lucide="message-circle" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <div class="text-xs text-emerald-700 font-semibold">WhatsApp</div>
-                  <div class="text-sm font-bold text-slate-900" dir="ltr">+20 100 522 5631</div>
-                </div>
-              </div>
-              <i data-lucide="external-link" class="w-4 h-4 text-emerald-700"></i>
-            </a>
+function render(){
+document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(T[lang][k])el.textContent=T[lang][k];});
+$("svcGrid").innerHTML=services.map(s=>`<div class="svc ${s.cls}"><span class="ic">${s.ic}</span><h3>${esc(s.t[lang])}</h3><p>${esc(s.d[lang])}</p><a href="${s.href}">${T[lang].svcLink}</a></div>`).join("");
+$("gridFilms").innerHTML=films.map(v=>vcard(v)).join("");
+$("gridTv").innerHTML=tvAds.map(v=>vcard(v)).join("");
+$("gridReels").innerHTML=reels.map(v=>vcard(v,true)).join("");
+$("gridVoice").innerHTML=voice.map(v=>vcard(v)).join("");
+$("toolFilters").innerHTML=toolCats.map(c=>`<button type="button" class="fbtn${c.id===activeCat?" on":""}" data-cat="${c.id}">${esc(c.label[lang])}</button>`).join("");
+document.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render();});
+const catLabel=id=>toolCats.find(c=>c.id===id).label[lang];
+$("toolGrid").innerHTML=tools.filter(t=>activeCat==="all"||t.cat===activeCat)
+.map(t=>`<div class="tool"><img src="${t.icon}" alt="${esc(t.name)}" loading="lazy"><div><b>${esc(t.name)}</b><span>${esc(t.role[lang])}</span></div><span class="tb">${esc(catLabel(t.cat))}</span></div>`).join("");
+$("skillChips").innerHTML=skills.map(s=>`<span class="chip">${esc(s[lang])}</span>`).join("");
+$("tlList").innerHTML=experience.map(e=>`<div class="tl-item"><span class="per">${esc(e.per[lang])}</span>${e.now?`<span class="now">${T[lang].now}</span>`:""}<h3>${esc(e.role[lang])}</h3><div class="org">${esc(e.org[lang])}</div><p>${esc(e.d[lang])}</p></div>`).join("");
+}
 
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/ahmed-saied-1b8587169/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-blue-50/70 hover:bg-blue-50 border border-blue-200 flex items-center justify-between gap-3 transition-colors">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
-                  <i data-lucide="linkedin" class="w-5 h-5"></i>
-                </span>
-                <div>
-                  <div class="text-xs text-blue-700 font-semibold">LinkedIn</div>
-                  <div class="text-sm font-bold text-slate-900">ahmed-saied-1b8587169</div>
-                </div>
-              </div>
-              <i data-lucide="external-link" class="w-4 h-4 text-blue-700"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+$("langBtn").onclick=()=>{
+lang=lang==="en"?"ar":"en";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("langBtn").textContent=lang==="en"?"عربي":"EN";
+render();
+};
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span data-i18n="footerCopy">© 2026 Ahmed Saied — Cairo / Giza, Egypt</span>
-      <span data-i18n="footerSub">Video Editor · AI Video Creator · Voice Over</span>
-    </div>
-  </footer>
+document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{
+try{await navigator.clipboard.writeText(b.dataset.copy);}catch(e){
+const ta=document.createElement("textarea");ta.value=b.dataset.copy;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+const t=$("toast");t.textContent=T[lang].copied;t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2200);
+});
 
-  <!-- Lightbox Video Modal -->
-  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-4">
-        <div class="min-w-0">
-          <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-blue-600"></span>
-          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-slate-900 truncate"></h3>
-        </div>
-        <button id="modal-close" type="button" aria-label="Close" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="bg-slate-950 flex items-center justify-center max-h-[72vh]">
-        <video id="modal-player" controls playsinline class="w-full max-h-[72vh] object-contain"></video>
-      </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200">
-        <p id="modal-desc" class="text-sm text-slate-600"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
-
-  <script>
-    const i18n = {
-      en: {
-        navBrand: "Ahmed Saied",
-        navWork: "Works",
-        navVoice: "Voice Over",
-        navTools: "Tools",
-        navTimeline: "Experience",
-        navContact: "Contact",
-        navCta: "Get in Touch",
-        langBtn: "عربي",
-        heroBadge: "CAIRO / GIZA, EGYPT · OPEN TO WORK",
-        heroName: "Ahmed Saied",
-        heroRole: "AI Video Creator & Director | Video Editor | Voice Over",
-        heroBio: "Digital media and content professional with 10+ years of experience across journalism, video editing, broadcast media and social media publishing. Combines a strong newsroom background with AI-powered creative workflows.",
-        heroBtnWork: "See the Work",
-        heroBtnContact: "Get in Touch",
-        stat1Val: "10+ yrs",
-        stat1Lbl: "In digital media",
-        stat2Val: "2012",
-        stat2Lbl: "First media role",
-        stat3Val: "AR · EN",
-        stat3Lbl: "Bilingual creator",
-        photoBadgeTop: "Storyteller & Editor",
-        photoBadgeSub: "Broadcast · Social · AI Video",
-        cat1Eyebrow: "01 · Featured Production",
-        cat1Title: "AI Films & Promo",
-        cat1Desc: "AI-directed cinematic promo films crafted for broadcast and digital campaigns.",
-        cat2Eyebrow: "02 · Broadcast Commercials",
-        cat2Title: "TV Ads",
-        cat2Desc: "Commercial campaign edits and multiple broadcast cutdowns for Air Cairo.",
-        cat3Eyebrow: "03 · Social Vertical 9:16",
-        cat3Title: "Reels & Videograph",
-        cat3Desc: "Fast-paced vertical newsroom motion graphics tailored for Reels and TikTok.",
-        cat4Eyebrow: "04 · Audio & Narration",
-        cat4Title: "Voice Over",
-        cat4Desc: "Egyptian-Arabic voice-over samples for commercial, promo and narration work.",
-        toolsEyebrow: "Workflow Stack",
-        toolsTitle: "Software & Toolkit",
-        toolsDesc: "Organized by production stage—filter to explore my editing, design, and AI tools.",
-        skillsHeading: "Core Production Skills",
-        expEyebrow: "Career Journey",
-        expTitle: "Experience Timeline",
-        expDesc: "Click any milestone below to expand details—from newsroom journalism in 2012 to AI & broadcast media today.",
-        eduLabel: "Education",
-        eduDegree: "Bachelor’s Degree — Higher Institute of Media and Communication Arts · 2012",
-        contactEyebrow: "Let's Work Together",
-        contactTitle: "Ready for Your Next Project",
-        contactDesc: "Available for social media, video editing and AI video production work. Open to full-time, freelance and remote roles.",
-        emailPrimary: "Primary Email",
-        emailSecondary: "Gmail",
-        copyBtn: "Copy",
-        copiedToast: "Copied to clipboard!",
-        watchNow: "Play Video",
-        listenNow: "Play Sample",
-        footerCopy: "© 2026 Ahmed Saied — Cairo / Giza, Egypt",
-        footerSub: "Video Editor · AI Video Creator · Voice Over"
-      },
-      ar: {
-        navBrand: "أحمد سعيد",
-        navWork: "الأعمال",
-        navVoice: "التعليق الصوتي",
-        navTools: "البرامج",
-        navTimeline: "الخبرات",
-        navContact: "تواصل",
-        navCta: "تواصل معي",
-        langBtn: "EN",
-        heroBadge: "القاهرة / الجيزة، مصر · متاح للعمل",
-        heroName: "أحمد سعيد",
-        heroRole: "مخرج ومنتج فيديو بالذكاء الاصطناعي | مونتير | معلق صوتي",
-        heroBio: "محترف في الإعلام الرقمي وصناعة المحتوى بخبرة تتجاوز 10 سنوات في الصحافة، المونتاج، البث التلفزيوني، والنشر على منصات التواصل الاجتماعي، مع دمج خبرة غرف الأخبار بأدوات الذكاء الاصطناعي الحديثة.",
-        heroBtnWork: "تصفح الأعمال",
-        heroBtnContact: "تواصل معي",
-        stat1Val: "+10 سنوات",
-        stat1Lbl: "خبرة في الإعلام الرقمي",
-        stat2Val: "2012",
-        stat2Lbl: "بداية المسيرة الإعلامية",
-        stat3Val: "عربي · EN",
-        stat3Lbl: "إنتاج ثنائي اللغة",
-        photoBadgeTop: "مونتير وصانع محتوى",
-        photoBadgeSub: "تلفزيون · سوشيال · فيديو AI",
-        cat1Eyebrow: "01 · إنتاج مميز",
-        cat1Title: "أفلام الذكاء الاصطناعي",
-        cat1Desc: "أفلام ترويجية وسينمائية منفذة بتقنيات الذكاء الاصطناعي للحملات الرقمية والتلفزيونية.",
-        cat2Eyebrow: "02 · إعلانات تجارية",
-        cat2Title: "إعلانات التلفزيون (TV Ads)",
-        cat2Desc: "نسخ مونتاج متعددة لإعلانات Air Cairo التلفزيونية بإيقاع سينمائي وتجاري.",
-        cat3Eyebrow: "03 · محتوى طولي 9:16",
-        cat3Title: "الريلز والفيديوجراف",
-        cat3Desc: "فيديوهات فيديوجراف وموشن سريعة مخصصة لمنصات Reels وTikTok.",
-        cat4Eyebrow: "04 · التعليق الصوتي",
-        cat4Title: "عينات التعليق الصوتي (Voice Over)",
-        cat4Desc: "نماذج تعليق صوتي باللهجة المصرية للأعمال الإعلانية والوثائقية والترفيهية.",
-        toolsEyebrow: "منظومة العمل",
-        toolsTitle: "البرامج والأدوات",
-        toolsDesc: "مقسمة حسب مراحل الإنتاج — اختر التصنيف لعرض البرامج والأدوات المستخدمة.",
-        skillsHeading: "المهارات الأساسية",
-        expEyebrow: "المسيرة المهنية",
-        expTitle: "الخط الزمني للخبرات",
-        expDesc: "اضغط على أي محطة لعرض تفاصيل الدور الوظيفي — من الصحافة في 2012 حتى القنوات الإخبارية اليوم.",
-        eduLabel: "التعليم",
-        eduDegree: "بكالوريوس الإعلام — المعهد العالي للإعلام وفنون الاتصال · 2012",
-        contactEyebrow: "لنعمل معاً",
-        contactTitle: "جاهز لمشروعك القادم",
-        contactDesc: "متاح لأعمال المونتاج، إدارة السوشيال ميديا، وإنتاج فيديوهات الذكاء الاصطناعي (دوام كامل، فريلانس، أو عن بُعد).",
-        emailPrimary: "البريد الرئيسي",
-        emailSecondary: "جيميل",
-        copyBtn: "نسخ",
-        copiedToast: "تم النسخ بنجاح!",
-        watchNow: "تشغيل الفيديو",
-        listenNow: "تشغيل العينة",
-        footerCopy: "© 2026 أحمد سعيد — القاهرة / الجيزة، مصر",
-        footerSub: "مونتير · صانع فيديو AI · تعليق صوتي"
-      }
-    };
-
-    const aiFilmsData = [
-      {
-        id: "new-capital",
-        url: "https://ahmed-saied.pages.dev/videos/new-capital.mp4",
-        ratio: "16:9",
-        duration: "0:59",
-        tag: { en: "AI Film · 16:9", ar: "فيلم AI · 16:9" },
-        title: { en: "The New Capital — promo film", ar: "العاصمة الإدارية الجديدة — فيلم ترويجي" },
-        desc: {
-          en: "Promo film for Egypt’s New Administrative Capital: sunrise skyline, the government district, the monorail, the mosque and the cathedral.",
-          ar: "فيلم ترويجي للعاصمة الإدارية الجديدة: مشهد الشروق، الحي الحكومي، المونوريل، المسجد والكاتدرائية."
-        }
-      }
-    ];
-
-    const tvAdsData = [
-      {
-        id: "aircairo-arrivals",
-        url: "https://ahmed-saied.pages.dev/videos/aircairo-arrivals.mp4",
-        ratio: "16:9",
-        duration: "0:33",
-        tag: { en: "Arrivals Cut · 16:9", ar: "نسخة الوصول · 16:9" },
-        title: { en: "Air Cairo — TV ad (Arrivals cut)", ar: "إعلان Air Cairo — نسخة صالة الوصول" },
-        desc: { en: "Packing, the terminal, take-off, and a reunion at arrivals.", ar: "تحضير الحقائب، المطار، الإقلاع، ولحظة اللقاء في صالة الوصول." }
-      },
-      {
-        id: "aircairo-map",
-        url: "https://ahmed-saied.pages.dev/videos/aircairo-map.mp4",
-        ratio: "16:9",
-        duration: "0:30",
-        tag: { en: "Map Cut · 16:9", ar: "نسخة الخريطة · 16:9" },
-        title: { en: "Air Cairo — TV ad (Map cut)", ar: "إعلان Air Cairo — نسخة الخريطة" },
-        desc: { en: "A child’s hand-drawn map of the world, then the family together in Cairo and on board.", ar: "خريطة عالم مرسومة بيد طفل، ثم اجتماع العائلة في القاهرة وعلى متن الطائرة." }
-      },
-      {
-        id: "aircairo-short",
-        url: "https://ahmed-saied.pages.dev/videos/aircairo-short.mp4",
-        ratio: "16:9",
-        duration: "0:28",
-        tag: { en: "Short Cut · 16:9", ar: "نسخة قصيرة · 16:9" },
-        title: { en: "Air Cairo — TV ad (Short cut)", ar: "إعلان Air Cairo — النسخة القصيرة" },
-        desc: { en: "A shorter cut: packing, the gate, and the hug at arrivals.", ar: "مونتاج مكثف وسريع: التحضير، البوابة، وعناق الوصول." }
-      }
-    ];
-
-    const reelsData = [
-      {
-        id: "media-plus-fuel",
-        url: "https://ahmed-saied.pages.dev/videos/media-plus-fuel.mp4",
-        ratio: "9:16",
-        duration: "1:23",
-        tag: { en: "Videograph · 9:16", ar: "فيديوجراف · 9:16" },
-        title: { en: "Fuel prices — Media Plus", ar: "أسعار الوقود — ميديا بلس" },
-        desc: { en: "March 2026 fuel-price change: petrol, diesel and gas cylinder prices, animated for social.", ar: "تحليل بصري لتغيير أسعار الوقود والبنزين والسولار بتصميم موشن للسوشيال ميديا." }
-      },
-      {
-        id: "hashtag-masr-fuel",
-        url: "https://ahmed-saied.pages.dev/videos/hashtag-masr-fuel.mp4",
-        ratio: "9:16",
-        duration: "1:07",
-        tag: { en: "Videograph · 9:16", ar: "فيديوجراف · 9:16" },
-        title: { en: "Fuel prices — Hashtag Masr", ar: "أسعار الوقود — هاشتاج مصر" },
-        desc: { en: "The same story in Hashtag Masr’s own look, built for Reels and TikTok.", ar: "نفس القصة بالهوية البصرية الخاصة بهاشتاج مصر لـ Reels وTikTok." }
-      },
-      {
-        id: "media-masr-fuel",
-        url: "https://ahmed-saied.pages.dev/videos/media-masr-fuel.mp4",
-        ratio: "9:16",
-        duration: "1:06",
-        tag: { en: "Videograph · 9:16", ar: "فيديوجراف · 9:16" },
-        title: { en: "Fuel prices — Media Masr", ar: "أسعار الوقود — ميديا مصر" },
-        desc: { en: "Media Masr’s cut of the fuel-price videograph, in its own gold branding.", ar: "نسخة ميديا مصر من الفيديوجراف بالهوية الذهبية الخاصة بالمنصة." }
-      }
-    ];
-
-    const voiceData = [
-      {
-        id: "vo-1",
-        url: "https://ahmed-saied.pages.dev/voice/vo-1.mp4",
-        duration: "3:00",
-        tag: { en: "Arabic Voice-Over", ar: "تعليق صوتي مصري" },
-        title: { en: "Narmeen and Ahmed Bedir: the lawsuit", ar: "نرمين وأحمد بدير: تفاصيل القضية" },
-        desc: { en: "Narrative Egyptian-Arabic voice-over sample.", ar: "عينة تعليق صوتي سردي باللهجة المصرية." }
-      },
-      {
-        id: "vo-2",
-        url: "https://ahmed-saied.pages.dev/voice/vo-2.mp4",
-        duration: "3:00",
-        tag: { en: "Arabic Voice-Over", ar: "تعليق صوتي مصري" },
-        title: { en: "Ramadan drama season: who topped the ratings", ar: "موسم دراما رمضان: من تصدر المشاهدات؟" },
-        desc: { en: "Engaging entertainment commentary & pacing.", ar: "أداء صوتي ترفيهي بإيقاع حيوي." }
-      },
-      {
-        id: "vo-3",
-        url: "https://ahmed-saied.pages.dev/voice/vo-3.mp4",
-        duration: "3:08",
-        tag: { en: "Arabic Voice-Over", ar: "تعليق صوتي مصري" },
-        title: { en: "The fortunes of Egypt’s biggest stars", ar: "ثروات أبرز نجوم الفن في مصر" },
-        desc: { en: "Feature-story narration sample.", ar: "عينة تعليق صوتي لتقرير فني." }
-      },
-      {
-        id: "vo-4",
-        url: "https://ahmed-saied.pages.dev/voice/vo-4.mp4",
-        duration: "3:07",
-        tag: { en: "Arabic Voice-Over", ar: "تعليق صوتي مصري" },
-        title: { en: "Adel Emam on set: the bloopers story", ar: "عادل إمام في الكواليس: حكاية المواقف الطريفة" },
-        desc: { en: "Warm storytelling voice delivery.", ar: "أداء صوتي قصصي دافئ." }
-      },
-      {
-        id: "vo-5",
-        url: "https://ahmed-saied.pages.dev/voice/vo-5.mp4",
-        duration: "2:12",
-        tag: { en: "Arabic Voice-Over", ar: "تعليق صوتي مصري" },
-        title: { en: "The Umm Khaled separation story", ar: "قصة انفصال أم خالد" },
-        desc: { en: "Social-news commentary sample.", ar: "عينة تعليق صوتي لأخبار السوشيال ميديا." }
-      }
-    ];
-
-    const toolCategories = [
-      { id: "all", label: { en: "All Tools", ar: "كل البرامج" } },
-      { id: "editing", label: { en: "Editing & Motion", ar: "مونتاج وموشن" } },
-      { id: "design", label: { en: "Design & Visuals", ar: "تصميم وجرافيك" } },
-      { id: "ai-video", label: { en: "AI Video & Image", ar: "فيديو وصور AI" } },
-      { id: "ai-voice", label: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } }
-    ];
-
-    const toolsData = [
-      { name: "Adobe Premiere Pro", cat: "editing", icon: "img/premiere.svg", fit: "tile", role: { en: "Primary Video Editing", ar: "المونتاج الرئيسي" }, badge: { en: "Editing & Motion", ar: "مونتاج وموشن" } },
-      { name: "Adobe After Effects", cat: "editing", icon: "img/aftereffects.svg", fit: "tile", role: { en: "Motion Graphics & Videograph", ar: "موشن جرافيك وفيديوجراف" }, badge: { en: "Editing & Motion", ar: "مونتاج وموشن" } },
-      { name: "CapCut", cat: "editing", icon: "img/capcut.svg", fit: "glyph", role: { en: "Fast Social & Reels Cuts", ar: "مونتاج سريع للريلز والسوشيال" }, badge: { en: "Editing & Motion", ar: "مونتاج وموشن" } },
-      { name: "Adobe Photoshop", cat: "design", icon: "img/photoshop.svg", fit: "tile", role: { en: "Thumbnails, Graphics & Assets", ar: "تصميم الصور المصغرة والجرافيك" }, badge: { en: "Design & Visuals", ar: "تصميم وجرافيك" } },
-      { name: "Flow", cat: "ai-video", icon: "img/flow.png", fit: "tile", role: { en: "AI Video Generation & Direction", ar: "توليد وإخراج مشاهد الفيديو بالـ AI" }, badge: { en: "AI Video & Image", ar: "فيديو وصور AI" } },
-      { name: "Higgsfield", cat: "ai-video", icon: "img/higgsfield.png", fit: "tile", role: { en: "AI Cinematic Motion & Shots", ar: "لقطات سينمائية بالذكاء الاصطناعي" }, badge: { en: "AI Video & Image", ar: "فيديو وصور AI" } },
-      { name: "ElevenLabs", cat: "ai-voice", icon: "img/elevenlabs.svg", fit: "glyph", role: { en: "AI Voice Synthesis & Dubbing", ar: "توليد ودبلجة الأصوات بالـ AI" }, badge: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } },
-      { name: "ChatGPT", cat: "ai-voice", icon: "img/chatgpt.svg", fit: "glyph", role: { en: "Scriptwriting & Prompting", ar: "كتابة السكربتات والأفكار" }, badge: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } },
-      { name: "Google Gemini", cat: "ai-voice", icon: "img/gemini.png", fit: "glyph", role: { en: "Research, Packaging & Workflow", ar: "البحث وتطوير المحتوى" }, badge: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } },
-      { name: "Claude", cat: "ai-voice", icon: "img/claude.svg", fit: "glyph", role: { en: "Long-Form Writing & Analysis", ar: "الكتابة الطويلة وتحليل المحتوى" }, badge: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } },
-      { name: "Instinct", cat: "ai-voice", icon: "img/instinct.png", fit: "glyph", role: { en: "Errands, Bookings & Follow-Ups", ar: "المهام والحجوزات والمتابعة" }, badge: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } },
-      { name: "Muse", cat: "ai-voice", icon: "img/muse.svg", fit: "glyph", role: { en: "Personal Agent for Daily Life", ar: "مساعد شخصي لتنظيم يومك" }, badge: { en: "AI Writing & Voice", ar: "كتابة وصوت AI" } }
-    ];
-
-    const skillsData = [
-      { en: "AI-assisted video creation & production", ar: "إنتاج وصناعة الفيديو بالذكاء الاصطناعي" },
-      { en: "Video editing & post-production", ar: "المونتاج وما بعد الإنتاج" },
-      { en: "YouTube packaging, titles & publishing", ar: "تجهيز ونشر محتوى يوتيوب" },
-      { en: "Social media content planning", ar: "تخطيط ونشر محتوى السوشيال ميديا" },
-      { en: "Caption writing & editorial copy", ar: "كتابة الكابشن والمحتوى التحريري" },
-      { en: "Short-form Reels & TikTok content", ar: "فيديوهات الريلز والمحتوى القصير" },
-      { en: "Narration & voice over", ar: "السرد والتعليق الصوتي" }
-    ];
-
-    const experienceData = [
-      {
-        period: { en: "Dec 2023 – Present", ar: "ديسمبر 2023 – حتى الآن" },
-        role: { en: "Social Media Specialist", ar: "أخصائي سوشيال ميديا (Social Media Specialist)" },
-        org: { en: "Al Qahera News Channel", ar: "قناة القاهرة الإخبارية" },
-        detail: { en: "Managing digital newsroom video packaging, platform-ready titles, captions, and breaking social publishing.", ar: "إدارة نشر وتجهيز الفيديوهات الإخبارية لمنصات التواصل الاجتماعي، وكتابة العناوين والكابشن المناسب لكل منصة." },
-        current: true
-      },
-      {
-        period: { en: "Dec 2018 – May 2025", ar: "ديسمبر 2018 – مايو 2025" },
-        role: { en: "Social Media Specialist", ar: "أخصائي سوشيال ميديا (Social Media Specialist)" },
-        org: { en: "TeN Channel", ar: "قناة TeN الفضائية" },
-        detail: { en: "Produced and published broadcast segments for YouTube and social channels, optimizing watch time and audience reach.", ar: "إنتاج ونشر مقاطع البرامج التلفزيونية ليوتيوب ومنصات التواصل، مع تحسين العناوين والوصول الجماهيري." },
-        current: false
-      },
-      {
-        period: { en: "Dec 2017 – Mar 2022", ar: "ديسمبر 2017 – مارس 2022" },
-        role: { en: "Video Editor", ar: "مونتير فيديو (Video Editor)" },
-        org: { en: "Dar Al-Hilal Website", ar: "موقع دار الهلال" },
-        detail: { en: "Edited editorial video features, interviews, and digital reports for the news portal.", ar: "مونتاج التقارير المصورة والحوارات والمحتوى الرقمي لبوابة دار الهلال." },
-        current: false
-      },
-      {
-        period: { en: "Sep 2014 – Apr 2018", ar: "سبتمبر 2014 – أبريل 2018" },
-        role: { en: "Video Editor", ar: "مونتير فيديو (Video Editor)" },
-        org: { en: "Al-Nabaa Al-Watany Newspaper Website", ar: "موقع جريدة النبأ الوطني" },
-        detail: { en: "Handled daily newsroom video editing, field report cuts, and social clips.", ar: "تنفيذ المونتاج اليومي لتقارير غرفة الأخبار والمقاطع الميدانية." },
-        current: false
-      },
-      {
-        period: { en: "Apr 2013 – Dec 2013", ar: "أبريل 2013 – ديسمبر 2013" },
-        role: { en: "Video Editor", ar: "مونتير فيديو (Video Editor)" },
-        org: { en: "Honest Channel", ar: "قناة أونست" },
-        detail: { en: "Edited TV segments and broadcast promos.", ar: "مونتاج الفقرات التلفزيونية والبروموهات." },
-        current: false
-      },
-      {
-        period: { en: "May 2012 – Apr 2013", ar: "مايو 2012 – أبريل 2013" },
-        role: { en: "Journalist / Editor", ar: "صحفي ومحرر" },
-        org: { en: "Mobtada News Website", ar: "موقع مبتدأ الإخباري" },
-        detail: { en: "Digital news writing, editing, and visual story selection.", ar: "كتابة وتحرير الأخبار الرقمية وإعداد القصص الصحفية." },
-        current: false
-      },
-      {
-        period: { en: "Mar 2012 – Jun 2012", ar: "مارس 2012 – يونيو 2012" },
-        role: { en: "Journalist / Editor", ar: "صحفي ومحرر" },
-        org: { en: "Al-Masryoon Newspaper", ar: "جريدة المصريون" },
-        detail: { en: "First media role covering news reporting and editorial writing.", ar: "أول محطة إعلامية في التحرير الصحفي والتغطية الإخبارية." },
-        current: false
-      }
-    ];
-
-    let state = {
-      lang: "en",
-      activeToolCat: "all",
-      openTimelineIdx: 0
-    };
-
-    function createVideoCard(item, type) {
-      const lang = state.lang;
-      const isVertical = item.ratio === "9:16";
-      const isVoice = type === "voice";
-      const widthClass = isVertical ? "w-64 sm:w-72" : isVoice ? "w-72 sm:w-80" : "w-80 sm:w-96";
-      const aspectClass = isVertical ? "aspect-[9/16]" : "aspect-video";
-
-      const card = document.createElement("div");
-      card.className = `carousel-card ${widthClass} bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-300 transition-all cursor-pointer group flex flex-col`;
-
-      if (isVoice) {
-        card.innerHTML = `
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-gradient-to-br from-slate-50 to-white">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold">${item.tag[lang]}</span>
-              <span class="text-xs font-semibold text-slate-500">${item.duration}</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug">${item.title[lang]}</h3>
-              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${item.desc[lang]}</p>
-            </div>
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700">
-                <span class="w-7 h-7 rounded-full bg-teal-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                </span>
-                ${i18n[lang].listenNow}
-              </span>
-              <i data-lucide="play" class="w-4 h-4 text-slate-400 group-hover:text-teal-600"></i>
-            </div>
-          </div>
-        `;
-      } else {
-        card.innerHTML = `
-          <div class="relative ${aspectClass} bg-slate-900 overflow-hidden">
-            <video src="${item.url}#t=1" preload="metadata" muted playsinline class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></video>
-            <div class="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
-              <span class="w-12 h-12 rounded-full bg-white/95 text-blue-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
-              </span>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-900 text-[11px] font-bold shadow-sm">${item.tag[lang]}</span>
-            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[11px] font-semibold">${item.duration}</span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">${item.title[lang]}</h3>
-              <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${item.desc[lang]}</p>
-            </div>
-          </div>
-        `;
-      }
-
-      card.addEventListener("click", () => openModal(item));
-      return card;
-    }
-
-    function renderCarousels() {
-      const tracks = [
-        { el: document.getElementById("track-ai"), data: aiFilmsData, type: "video" },
-        { el: document.getElementById("track-tv"), data: tvAdsData, type: "video" },
-        { el: document.getElementById("track-reels"), data: reelsData, type: "video" },
-        { el: document.getElementById("track-voice"), data: voiceData, type: "voice" }
-      ];
-      tracks.forEach(({ el, data, type }) => {
-        el.innerHTML = "";
-        data.forEach((item) => el.appendChild(createVideoCard(item, type)));
-      });
-    }
-
-    function renderTools() {
-      const lang = state.lang;
-      const tabsEl = document.getElementById("tools-tabs");
-      tabsEl.innerHTML = "";
-      toolCategories.forEach((cat) => {
-        const active = state.activeToolCat === cat.id;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = active
-          ? "px-4 py-2 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
-          : "px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600 text-xs sm:text-sm font-semibold transition-all";
-        btn.textContent = cat.label[lang];
-        btn.addEventListener("click", () => {
-          state.activeToolCat = cat.id;
-          renderTools();
-          lucide.createIcons();
-        });
-        tabsEl.appendChild(btn);
-      });
-
-      const gridEl = document.getElementById("tools-grid");
-      gridEl.innerHTML = "";
-      const filtered = state.activeToolCat === "all"
-        ? toolsData
-        : toolsData.filter((t) => t.cat === state.activeToolCat);
-
-      filtered.forEach((tool) => {
-        const card = document.createElement("div");
-        card.className = "p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-sm transition-all flex items-start gap-3.5";
-        card.innerHTML = `
-          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0 overflow-hidden">
-            <img src="${tool.icon}" alt="${tool.name} icon" class="${tool.fit === "tile" ? "w-10 h-10 rounded-xl object-cover" : "w-8 h-8 object-contain"}" width="40" height="40" loading="lazy" />
-          </div>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-900">${tool.name}</div>
-            <div class="text-xs text-slate-500 mt-0.5">${tool.role[lang]}</div>
-            <span class="inline-block mt-2 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">${tool.badge[lang]}</span>
-          </div>
-        `;
-        gridEl.appendChild(card);
-      });
-
-      const skillsEl = document.getElementById("skills-list");
-      skillsEl.innerHTML = "";
-      skillsData.forEach((skill) => {
-        const span = document.createElement("span");
-        span.className = "px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-700";
-        span.textContent = skill[lang];
-        skillsEl.appendChild(span);
-      });
-    }
-
-    function renderTimeline() {
-      const lang = state.lang;
-      const container = document.getElementById("timeline-container");
-      container.innerHTML = "";
-
-      experienceData.forEach((exp, idx) => {
-        const isOpen = state.openTimelineIdx === idx;
-        const item = document.createElement("div");
-        item.className = `timeline-item ${isOpen ? "open" : ""} relative rounded-2xl border ${exp.current ? "border-blue-200 bg-blue-50/30" : "border-slate-200 bg-white"} p-4 sm:p-5 transition-colors cursor-pointer hover:border-blue-300`;
-        item.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3.5">
-              <div class="mt-1 w-3 h-3 rounded-full shrink-0 ${exp.current ? "bg-blue-600 ring-4 ring-blue-100" : "bg-slate-400"}"></div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold ${exp.current ? "text-blue-600" : "text-slate-500"}">${exp.period[lang]}</span>
-                  ${exp.current ? `<span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">${lang === "en" ? "Current" : "حالياً"}</span>` : ""}
-                </div>
-                <h3 class="text-base font-bold text-slate-900 mt-0.5">${exp.role[lang]}</h3>
-                <div class="text-sm font-medium text-slate-600">${exp.org[lang]}</div>
-              </div>
-            </div>
-            <i data-lucide="chevron-down" class="timeline-chevron w-5 h-5 text-slate-400 shrink-0 mt-1"></i>
-          </div>
-          <div class="timeline-content pl-6 rtl:pl-0 rtl:pr-6">
-            <p class="text-sm text-slate-600 leading-relaxed">${exp.detail[lang]}</p>
-          </div>
-        `;
-        item.addEventListener("click", () => {
-          state.openTimelineIdx = state.openTimelineIdx === idx ? -1 : idx;
-          renderTimeline();
-          lucide.createIcons();
-        });
-        container.appendChild(item);
-      });
-    }
-
-    function applyTranslations() {
-      const lang = state.lang;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      document.getElementById("nav-brand").textContent = i18n[lang].navBrand;
-      document.getElementById("lang-label").textContent = i18n[lang].langBtn;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (i18n[lang][key]) {
-          el.textContent = i18n[lang][key];
-        }
-      });
-
-      renderCarousels();
-      renderTools();
-      renderTimeline();
-      lucide.createIcons();
-    }
-
-    // Lightbox Modal
-    const modal = document.getElementById("video-modal");
-    const modalPlayer = document.getElementById("modal-player");
-    function openModal(item) {
-      const lang = state.lang;
-      document.getElementById("modal-badge").textContent = item.tag[lang];
-      document.getElementById("modal-title").textContent = item.title[lang];
-      document.getElementById("modal-desc").textContent = item.desc[lang];
-      modalPlayer.src = item.url;
-      modal.classList.remove("hidden");
-      modalPlayer.play().catch(() => {});
-    }
-    function closeModal() {
-      modalPlayer.pause();
-      modalPlayer.removeAttribute("src");
-      modalPlayer.load();
-      modal.classList.add("hidden");
-    }
-    document.getElementById("modal-close").addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
-    });
-
-    // Carousel Prev/Next Controls
-    document.querySelectorAll("[data-carousel-prev], [data-carousel-next]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const isPrev = btn.hasAttribute("data-carousel-prev");
-        const trackId = btn.getAttribute(isPrev ? "data-carousel-prev" : "data-carousel-next");
-        const track = document.getElementById(trackId);
-        if (!track) return;
-        const isRtl = document.documentElement.dir === "rtl";
-        const delta = (isPrev ? -1 : 1) * (isRtl ? -340 : 340);
-        track.scrollBy({ left: delta, behavior: "smooth" });
-      });
-    });
-
-    // Language Toggle
-    document.getElementById("lang-toggle").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "ar" : "en";
-      applyTranslations();
-    });
-
-    // Mobile Menu
-    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-      document.getElementById("mobile-menu").classList.toggle("hidden");
-    });
-    document.querySelectorAll("#mobile-menu a").forEach((a) => {
-      a.addEventListener("click", () => document.getElementById("mobile-menu").classList.add("hidden"));
-    });
-
-    // Copy Email with Toast
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
-    }
-
-    document.querySelectorAll(".copy-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const text = btn.getAttribute("data-copy");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(i18n[state.lang].copiedToast)).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
-      });
-    });
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(i18n[state.lang].copiedToast);
-      } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    // Initialize
-    applyTranslations();
-  </script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+render();
+</script>
 </body>
 </html>
