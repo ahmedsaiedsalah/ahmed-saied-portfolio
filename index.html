@@ -74,6 +74,9 @@ h1{font-size:clamp(44px,7vw,76px);line-height:1.02;font-weight:800;margin:18px 0
 .vcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden}
 .panel:not(.dark) .vcard{background:#faf8ff;border-color:#e9e0fb}
 .vcard video{width:100%;display:block;background:#160a24;aspect-ratio:16/9;object-fit:cover}
+.vwrap{position:relative}
+.vwrap img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;z-index:2}
+.vwrap .playbtn{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:#160a24;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;border:none}
 .vcard.vert video{aspect-ratio:9/16}
 .vcard .meta{padding:16px 18px 18px}
 .tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,107,94,.18);color:#ffb3ab;margin-bottom:8px}
@@ -328,7 +331,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
 function vcard(v,vert){
 return `<article class="vcard${vert?" vert":""}">
-<video controls preload="none" playsinline poster="posters/${v.url.split("/").pop().replace(".mp4",".jpg")}?v=2" style="background-image:url(posters/${v.url.split("/").pop().replace(".mp4",".jpg")}?v=2);background-size:cover;background-position:center" src="${v.url}#t=1"></video>
+<div class="vwrap"><img class="poster" loading="lazy" alt="" src="posters/${v.url.split("/").pop().replace(".mp4",".jpg")}?v=2" onclick="this.nextElementSibling.style.display='none';this.style.display='none';this.parentElement.querySelector('video').play()"><button class="playbtn" aria-label="Play" onclick="this.previousElementSibling.click()">▶</button><video controls preload="none" playsinline poster="posters/${v.url.split("/").pop().replace(".mp4",".jpg")}?v=2" style="background-image:url(posters/${v.url.split("/").pop().replace(".mp4",".jpg")}?v=2);background-size:cover;background-position:center" src="${v.url}#t=1"></video></div>
 <div class="meta"><span class="dur">${v.dur}</span><span class="tag">${esc(v.tag[lang])}</span>
 <h3>${esc(v.t[lang])}</h3><p>${esc(v.d[lang])}</p></div></article>`;}
 
