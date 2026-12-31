@@ -328,7 +328,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
 function vcard(v,vert){
 return `<article class="vcard${vert?" vert":""}">
-<video controls preload="metadata" playsinline src="${v.url}#t=1"></video>
+<video controls preload="none" playsinline poster="posters/${v.url.split("/").pop().replace(".mp4",".jpg")}" src="${v.url}#t=1"></video>
 <div class="meta"><span class="dur">${v.dur}</span><span class="tag">${esc(v.tag[lang])}</span>
 <h3>${esc(v.t[lang])}</h3><p>${esc(v.d[lang])}</p></div></article>`;}
 
